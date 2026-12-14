@@ -23,35 +23,36 @@ jobs:
           unzip -o Aplikasi_Meteran_Air_Android.zip -d extracted
           cp -r extracted/Aplikasi_Meteran_Air/. .
 
-      - name: Fix Java and Kotlin versions
+      - name: Fix Java and Kotlin target
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
+          cat > app/build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application'
+              id 'org.jetbrains.kotlin.android'
+          }
 
-          p = Path("app/build.gradle")
-          s = p.read_text()
+          android {
+              namespace 'id.aplikasi.meteranair'
+              compileSdk 35
 
-          s = s.replace(
-              "JavaVersion.VERSION_1_8",
-              "JavaVersion.VERSION_17"
-          )
+              defaultConfig {
+                  applicationId 'id.aplikasi.meteranair'
+                  minSdk 23
+                  targetSdk 35
+                  versionCode 1
+                  versionName '1.0'
+              }
 
-          s = re.sub(
-              r'(?m)^(\s*(?:sourceCompatibility|targetCompatibility)\s*(?:=\s*)?)["\']?1\.8["\']?\s*$',
-              r'\1JavaVersion.VERSION_17',
-              s
-          )
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
 
-          s = re.sub(
-              r'''(?m)^(\s*jvmTarget\s*=\s*)["'](?:1\.8|8)["']''',
-              r'\1"17"',
-              s
-          )
-
-          p.write_text(s)
-          print("Java dan Kotlin disesuaikan ke versi 17")
-          PY
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+          EOF
 
       - name: Set up JDK
         uses: actions/setup-java@v4
