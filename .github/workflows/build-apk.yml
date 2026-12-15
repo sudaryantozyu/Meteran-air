@@ -20,7 +20,7 @@ jobs:
 
       - name: Extract project ZIP
         run: |
-          unzip -o Aplikasi_Meteran_Air_Versi_3.zip -d extracted
+          unzip -o Aplikasi_Meteran_Air_Versi_3_Pemasangan_Aman.zip -d extracted
           cp -r extracted/Aplikasi_Meteran_Air/. .
 
       - name: Fix Java and Kotlin target
